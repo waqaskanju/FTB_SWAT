@@ -33,33 +33,38 @@ ORDER BY c.id, bpc.order_no
 
 <form id="allocationForm">
 
-<table border="1" cellpadding="5">
+<table class="table table-hover table-striped mb-0 align-middle">
+<thead>
 <tr>
-    <th>Class</th>
+    <th class="ps-4">Class</th>
     <th>Book</th>
-    <th>Quantity</th>
+    <th style="width: 200px;" class="pe-4 text-center">Quantity</th>
 </tr>
-
+</thead>  
+<tbody>
 <?php while($row = mysqli_fetch_assoc($query)) { ?>
 
 <tr>
-    <td><?= $row['class_name']; ?></td>
+    <td class="ps-4 fw-bold text-secondary"><?= $row['class_name']; ?></td>
     <td><?= $row['book_name']; ?></td>
     <td>
-        <input type="number" 
+        <input class="pe-4 text-center" type="number"
+        class="form-control form-control-sm text-center mx-auto" 
                name="quantity[<?= $row['school_class_id']; ?>][<?= $row['book_id']; ?>]" 
                min="0"
-               value="<?= $row['quantity']; ?>">
+               value="<?= $row['quantity']; ?>"
+               style="max-width: 100px;"
+               >
     </td>
 </tr>
 
 <?php } ?>
 </table>
 
-<br>
+<div class="card-footer bg-white p-4 text-end">
 <input type="hidden" name="year" value="<?= $year; ?>">
-<button type="button" id="saveBtn">Save All</button>
-
+<button type="button" id="saveBtn" class="btn btn-primary px-5 py-2 fw-bold shadow-sm">Save All</button>
+</div>
 </form>
 
 <script>

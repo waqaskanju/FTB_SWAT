@@ -5,6 +5,7 @@ include("../includes/navbar.php");
 $query = "
 SELECT sp.id,
        s.name AS school_name,
+       s.level AS school_level,
        p.name AS person_name,
        p.designation,
        sp.role,
@@ -22,6 +23,8 @@ $result = mysqli_query($conn, $query);
 <html>
 <head>
     <title>School Persons</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 
@@ -34,6 +37,7 @@ $result = mysqli_query($conn, $query);
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Level</th>
                 <th>School</th>
                 <th>Person</th>
                 <th>Designation</th>
@@ -46,6 +50,7 @@ $result = mysqli_query($conn, $query);
         <?php while ($row = mysqli_fetch_assoc($result)) { ?>
             <tr>
                 <td><?= $row['id']; ?></td>
+                <td><?= htmlspecialchars($row['school_level']); ?></td>
                 <td><?= htmlspecialchars($row['school_name']); ?></td>
                 <td><?= htmlspecialchars($row['person_name']); ?></td>
                 <td><?= htmlspecialchars($row['designation']); ?></td>
@@ -63,5 +68,7 @@ $result = mysqli_query($conn, $query);
     </table>
 </div>
 
+<!-- Bootstrap JS Bundle (optional for interactivity) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -14,9 +14,9 @@ $role =  'head';
 $head_id = select_school_person_by_year($conn,$role,$year,$school_id);
 $head_name=convert_person_id_to_name($conn, $head_id);
 $head_data=select_person_data_by_id($conn,$head_id);
-$head_name=$head_data['name'];
-$head_designation=$head_data['designation'];
-$head_cell=$head_data['contact_no'];
+$head_name=!empty($head_data['name']) ? $head_data['name'] : '';
+$head_designation=!empty($head_data['designation']) ? $head_data['designation'] : '';
+$head_cell=!empty($head_data['contact_no']) ? $head_data['contact_no'] : '';
 
 $role =  'received';
 $receiver_id = select_school_person_by_year($conn,$role,$year,$school_id);
@@ -30,6 +30,7 @@ $receiver_cell=$receiver_data['contact_no'];
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <title>Book Issue Report</title>
     <meta charset="UTF-8">
     <style>
         body { font-family: Arial, sans-serif;  line-height: 1.6;  margin-top:0;}
@@ -66,7 +67,7 @@ $receiver_cell=$receiver_data['contact_no'];
     </div>
 
     <div class="header-sub">
-        <span> <?php echo $head_designation; ?>:  <?php echo $head_name; ?></span>
+        <span>School Head:   <?php echo $head_name; ?> <?php echo $head_designation; ?></span>
         <span>Cell #: <?php echo $head_cell; ?></span>
         <span>Page No: <?php echo $page_no=1; ?></span>
     </div>
