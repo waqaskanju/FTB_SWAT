@@ -1,30 +1,5 @@
-<style>
-    .top-nav {
-        background: #1f2937;
-        padding: 10px 20px;
-        margin-bottom: 20px;
-    }
 
-    .top-nav a {
-        color: #ffffff;
-        text-decoration: none;
-        margin-right: 12px;
-        padding: 6px 10px;
-        border-radius: 4px;
-        font-size: 14px;
-    }
-
-    .top-nav a:hover {
-        background: #2563eb;
-    }
-
-    .top-nav .home {
-        font-weight: bold;
-        background: #111827;
-    }
-</style>
-
-<div class="top-nav">
+<div class="top-nav no-print">
     <a href="../../ftb_swat/index.php" class="home">🏠 Home</a>
 
     <!-- <a href="../books/index.php">Books</a>
@@ -38,4 +13,5 @@
     <a href="../bulk_allocation/bulk_allocation.php">Bulk Allocation</a>
     <a href="../summary/summary_form.php">Summary</a>
     <a href="../school_page/index.php">School Pages</a>
+    <a href="../reports/zero_books_report.php" class="active">Zero Books Report</a>
 </div>

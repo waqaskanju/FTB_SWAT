@@ -17,6 +17,7 @@ $classQuery = $conn->query("SELECT id, name FROM classes ORDER BY id ASC");
         body { background-color: #f8f9fa; }
         .report-card { max-width: 600px; margin: 50px auto; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
     </style>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 

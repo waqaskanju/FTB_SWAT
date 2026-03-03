@@ -78,6 +78,7 @@
     <a href="bulk_allocation/bulk_allocation.php">Bulk Allocation</a>
     <a href="summary/summary_form.php">Summary</a>
     <a href="school_page/index.php">School Pages</a>
+    <a href="reports/zero_books_report.php">Zero Books Report</a>
 </nav>
 
 <div class="container">

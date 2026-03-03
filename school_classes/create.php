@@ -1,7 +1,7 @@
 <?php
 include("../config/db.php");
 
-$schools = mysqli_query($conn, "SELECT id, name FROM schools ORDER BY name");
+$schools = mysqli_query($conn, "SELECT id, name,level FROM schools ORDER BY name");
 $classes = mysqli_query($conn, "SELECT id, name FROM classes ORDER BY name");
 ?>
 
@@ -27,6 +27,7 @@ $classes = mysqli_query($conn, "SELECT id, name FROM classes ORDER BY name");
                     <?php while ($s = mysqli_fetch_assoc($schools)) { ?>
                         <option value="<?= $s['id']; ?>">
                             <?= htmlspecialchars($s['name']); ?>
+                             (<?= htmlspecialchars($s['level']); ?>)
                         </option>
                     <?php } ?>
                 </select>

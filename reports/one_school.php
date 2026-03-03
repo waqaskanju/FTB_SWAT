@@ -1,6 +1,7 @@
 <?php
 include("../config/db.php");
 include '../includes/functions.php';
+include("../includes/navbar.php");
 //$school_name = $_GET['school_name'] ?? '';
 $school_id = $_GET['school_id'] ?? '';
 $year = $_GET['year'] ?? date('Y');
@@ -32,6 +33,13 @@ $receiver_cell=$receiver_data['contact_no'];
 <head>
   <title>Book Issue Report</title>
     <meta charset="UTF-8">
+     <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+      <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css" integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../assets/css/styles.css"> 
     <style>
         body { font-family: Arial, sans-serif;  line-height: 1.6;  margin-top:0;}
         .header-main { text-align: center; font-weight: bold; font-size: 20px; text-transform: uppercase; }
@@ -55,21 +63,34 @@ $receiver_cell=$receiver_data['contact_no'];
 
         .signature-line { border-top: 1px solid black; width: 200px; margin-top: 5px; text-align: center; }
         
+        .bi { font-size: 1.5rem; }
         @media print {
             .page-break { page-break-after: always; }
+            .no-print { display: none; }
         }
+
     </style>
 </head>
 <body>
-
-    <div class="header-main">
-        School Name   <b><?php echo $school_level; ?></b> <u><?php echo $school_name; ?></u>
+  <?php
+  $previous_school_id = $school_id - 1; // Assuming school IDs are sequential
+  $next_school_id = $school_id + 1; // Assuming school IDs are sequential
+  ?>
+<div class="row">
+  <div class="col-1 text-center no-print"> <a href="./one_school.php?school_id=<?php echo $previous_school_id; ?>&year=<?php echo $year; ?>"><i class="bi bi-arrow-left-circle"></i>
+</a></div>
+    <div class="header-main col-10 text-right">
+        School Name:   <b><u><?php echo $school_level; ?> <?php echo $school_name; ?></u></b>
+        <a href="" class="no-print"><i class="bi bi-pencil"></i> </a>
     </div>
+    <div class="col-1 text-center no-print"> <a href="./one_school.php?school_id=<?php echo $next_school_id; ?>&year=<?php echo $year; ?>"><i class="bi bi-arrow-right-circle"></i></a></div>
+</div>
+
 
     <div class="header-sub">
-        <span>School Head:   <?php echo $head_name; ?> <?php echo $head_designation; ?></span>
-        <span>Cell #: <?php echo $head_cell; ?></span>
-        <span>Page No: <?php echo $page_no=1; ?></span>
+        <span>School Head:   <u><?php echo $head_name; ?> (<?php echo $head_designation; ?>) </u></span>
+        <span>Cell #: <u><?php echo $head_cell; ?></u></span>
+        <span>Page No: <u><?php echo $page_no=1; ?></u></span>
     </div>
 <?php 
 $classes = get_school_classes($conn, $school_id);
@@ -151,6 +172,6 @@ foreach ($classes as $class_title):
             <div class="mt-1"><strong>School Stamp:</strong> ____________________</div>
         </div>
     </div>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 </html>

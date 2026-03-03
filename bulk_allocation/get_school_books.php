@@ -44,7 +44,7 @@ ORDER BY c.id, bpc.order_no
 <tbody>
 <?php while($row = mysqli_fetch_assoc($query)) { ?>
 
-<tr>
+<tr class="bg-<?= strtolower($row['class_name']); ?>">
     <td class="ps-4 fw-bold text-secondary"><?= $row['class_name']; ?></td>
     <td><?= $row['book_name']; ?></td>
     <td>

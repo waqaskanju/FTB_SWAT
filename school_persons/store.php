@@ -6,6 +6,7 @@ $person_id = $_POST['person_id'];
 $role      = $_POST['role'];
 $year      = $_POST['year'];
 
+
 $stmt = $conn->prepare("
     INSERT INTO school_persons (school_id, person_id, role, year)
     VALUES (?, ?, ?, ?)

@@ -12,12 +12,8 @@ $schools = mysqli_query($conn, "SELECT id, name, level, emis FROM schools ORDER 
     <title>All Classes Books Allocation</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    
-    <style>
-        body { background-color: #f8f9fa; }
-        .allocation-header { margin-top: 30px; margin-bottom: 20px; border-left: 5px solid #0d6efd; padding-left: 15px; }
-        .filter-card { border: none; border-radius: 10px; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
-    </style>
+    <link rel="stylesheet" href="../assets/style.css">
+
 </head>
 <body>
 

@@ -3,7 +3,7 @@ include("../config/db.php");
 include("../includes/navbar.php");
 
 $query = "
-SELECT sc.id, s.name AS school_name, c.name AS class_name
+SELECT sc.id, s.name AS school_name, s.level AS school_level, s.emis AS school_emis, c.name AS class_name
 FROM school_classes sc
 JOIN schools s ON sc.school_id = s.id
 JOIN classes c ON sc.class_id = c.id
@@ -40,7 +40,10 @@ $result = mysqli_query($conn, $query);
                 <?php while ($row = mysqli_fetch_assoc($result)) { ?>
                 <tr>
                     <td><?= $row['id']; ?></td>
-                    <td><?= htmlspecialchars($row['school_name']); ?></td>
+                    <td><?= htmlspecialchars($row['school_name']); ?>
+                  (<?= htmlspecialchars($row['school_level']); ?>)
+                  (<?= htmlspecialchars($row['school_emis']); ?>)
+                  </td>
                     <td><?= htmlspecialchars($row['class_name']); ?></td>
                     <td>
                         <a href="edit.php?id=<?= $row['id']; ?>" class="btn btn-sm btn-warning">Edit</a>

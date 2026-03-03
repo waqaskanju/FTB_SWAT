@@ -25,7 +25,8 @@ $result = mysqli_query($conn, $query);
     <title>School Persons</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<link rel="stylesheet" href="../assets/style.css">
+  </head>
 <body>
 
 <div class="container mt-4">
